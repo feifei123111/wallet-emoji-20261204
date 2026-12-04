@@ -30,6 +30,8 @@ def main():
         raise SystemExit(f"entry must be exactly one emoji, got {len(ENTRY)} characters")
     if ENTRY.strip() == "":
         raise SystemExit("entry must not be whitespace")
+    if ENTRY.isalnum():
+        raise SystemExit("entry must be a symbol, not a letter or number")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
